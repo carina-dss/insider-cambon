@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insider Cambon Partners</title>
+<meta name="claude:search" content="Mini-site interactif d'une lettre interne mensuelle, l'Insider, avec quatre rubriques : vie de l'équipe, prises de parole et événements, deals du mois, agenda. On navigue par rubrique, on agrandit les photos, on filtre les événements et on ajoute les dates à son agenda. Style magazine premium, crème et bleu roi, titres en serif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efebe4,#111a33);--ink:light-dark(#1c2a5c,#ece6da);--blue:light-dark(#22409a,#9fb4f2);--deep:light-dark(#22409a,#1d3270);--on:#f4efe6;--sand:light-dark(#ddd6ca,#1c2647);--muted:light-dark(#5a6488,#aab2cf);--line:light-dark(#22409a33,#9fb4f233)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:400;color:var(--blue);margin:0;line-height:1.05}
+h2{font-size:clamp(36px,6vw,64px);text-transform:uppercase}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.ph{background:var(--sand);display:grid;place-items:center;text-align:center;padding:16px;color:var(--blue);font-style:italic;font-size:15px;border:0;width:100%;overflow:hidden;position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kicker{font-size:14px;color:var(--blue);letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;flex-direction:column;line-height:1;color:var(--blue);text-decoration:none;flex:none}
+.logo b{font-weight:500;letter-spacing:.14em;font-size:17px}
+.logo small{font-size:8px;letter-spacing:.42em;margin-top:3px;padding-left:2px;border-left:1px solid var(--blue)}
+#nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+#nav a{flex:none;padding:12px 12px;color:var(--muted);text-decoration:none;font-size:14px;border-radius:2px;white-space:nowrap}
+#nav a.on{color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+#bar{height:2px;background:var(--blue);width:0;transition:width .1s}
+@media(max-width:560px){#nav a{padding:12px 8px;font-size:13px}.logo small{display:none}}
+</style>
+<header id="top">
+  <div class="wrap">
+    <a class="logo" href="#couverture" aria-label="Cambon Partners, retour en haut"><b>CAMBON</b><small>PARTNERS</small></a>
+    <nav id="nav" aria-label="Rubriques">
+      <a href="#vie">La vie chez Cambon</a>
+      <a href="#voix">La voix de Cambon</a>
+      <a href="#victoires">Nos victoires</a>
+      <a href="#agenda">À noter</a>
+    </nav>
+  </div>
+  <div id="bar"></div>
+  
+</header>
+
+<style>
+#couverture .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:end}
+#couverture h1{font-size:clamp(64px,13vw,168px);grid-column:1/-1;line-height:.95}
+#couverture h1 em{font-style:italic}
+#cover-img{aspect-ratio:3/4;min-height:300px}
+#sommaire{list-style:none;margin:0;padding:0}
+#sommaire a{display:grid;grid-template-columns:3.2em 1fr auto;align-items:baseline;gap:8px;padding:clamp(14px,2.4vw,26px) 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--blue);font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,2.6vw,30px);text-transform:uppercase;line-height:1.15;transition:padding .2s}
+#sommaire a i{font-size:.8em}
+#sommaire a span:last-child{font-family:Inter,sans-serif;font-size:20px;opacity:0;transition:opacity .2s}
+#sommaire a:hover{padding-left:10px}#sommaire a:hover span:last-child{opacity:1}
+@media(max-width:720px){#couverture .wrap{grid-template-columns:1fr}#cover-img{aspect-ratio:4/3;min-height:0}}
+</style>
+<section class="band" id="couverture">
+  <div class="wrap">
+    <h1>Insider<br><em>de</em> <span data-k="mois"></span></h1>
+    <div class="ph zoom" id="cover-img" data-img="images.cover" data-l="Mettre une image clé du mois"></div>
+    <div>
+      <ol id="sommaire">
+        <li><a href="#vie"><i>01.</i><span>La vie chez Cambon</span><span>→</span></a></li>
+        <li><a href="#voix"><i>02.</i><span>La voix de Cambon</span><span>→</span></a></li>
+        <li><a href="#victoires"><i>03.</i><span>Nos victoires</span><span>→</span></a></li>
+        <li><a href="#agenda"><i>04.</i><span>À noter dans nos agendas</span><span>→</span></a></li>
+      </ol>
+          </div>
+  </div>
+</section>
+
+<style>
+#vie{border-top:1px solid var(--line)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.trio .ph{aspect-ratio:1}
+.duo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:14px;align-items:start}
+.duo .ph{aspect-ratio:2/1}
+.duo h3{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.duo p{margin:0;color:var(--ink)}
+.people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-top:40px}
+.anniv{background:var(--deep);color:var(--on);padding:clamp(20px,3vw,32px)}
+.anniv h3{color:var(--on);font-size:24px;text-transform:uppercase;margin-bottom:18px}
+.anniv ul{list-style:none;margin:0;padding:0}
+.anniv li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #f4efe633}
+.anniv li b{font-weight:500}
+.anniv .yrs{font-family:"Playfair Display",Georgia,serif;font-size:22px;line-height:1}
+.welcome h3{font-size:clamp(20px,2.4vw,26px);text-transform:uppercase;margin-bottom:14px}
+#arrivees{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.who{position:relative;cursor:pointer}
+.who .ph{aspect-ratio:1;transition:transform .25s}
+.who:hover .ph{transform:translateY(-4px)}
+.who b{display:block;margin-top:10px;color:var(--blue);font-weight:600}
+.who small{color:var(--muted);font-size:14px}
+@media(max-width:720px){.trio{grid-template-columns:1fr 1fr}.trio .ph:first-child{grid-column:1/-1;aspect-ratio:2/1}.duo,.people{grid-template-columns:1fr}}
+</style>
+<section class="band" id="vie">
+  <div class="wrap">
+    <h2>La vie chez Cambon</h2>
+    <div class="trio" id="moments"></div>
+    <div class="duo">
+      <div class="ph zoom" data-img="images.moment4" data-l="Image de moments de l’équipe"></div>
+      <div><h3 data-k="vie.titre"></h3><p data-k="vie.texte" style="white-space:pre-line"></p></div>
+    </div>
+    <div class="people">
+      <div class="anniv"><h3>Work anniversary</h3><ul id="anniv"></ul><button class="plus" data-add="anniversaires">+ Ajouter</button></div>
+      <div class="welcome"><h3>Nous souhaitons la bienvenue à :</h3><div id="arrivees"></div><button class="plus" data-add="arrivees">+ Ajouter une arrivée</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#voix{background:light-dark(#e6e0d5,#0d1530)}
+.vhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.vhead p{margin:0;text-align:right;color:var(--blue);font-size:15px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.fort{margin-top:36px}
+.fort .ph{aspect-ratio:21/9;min-height:220px}
+.fort h3{font-size:clamp(26px,3.4vw,38px);margin:18px 0 8px}
+.fort p{margin:0;max-width:65ch}
+.also{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:48px 0 20px}
+.also b{font-weight:500;color:var(--blue);margin-right:8px}
+.chip{border:1px solid var(--blue);background:none;color:var(--blue);padding:10px 16px;min-height:44px;border-radius:40px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#events{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px 16px}
+.ev .ph{aspect-ratio:16/10}
+.ev small{display:block;margin-top:10px;font-size:13px;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+.ev b{display:block;color:var(--blue);font-weight:600}
+.ev span{color:var(--muted);font-size:15px}
+.ev[hidden]{display:none}
+</style>
+<section class="band" id="voix">
+  <div class="wrap">
+    <div class="vhead"><h2>La voix<br>de Cambon</h2><p>Prises de parole,<br>salons, événements</p></div>
+    <div class="fort">
+      <p class="kicker">Le temps fort du mois</p>
+      <div class="ph zoom" data-img="images.fort" data-l="Photo de l’événement/conférence/salon phare du mois" style="margin-top:10px"></div>
+      <h3 data-k="tempsFort.titre"></h3>
+      <p data-k="tempsFort.texte"></p>
+    </div>
+    <div class="also" id="filtres"><b>Aussi ce mois-ci</b></div>
+    <div id="events"></div><button class="plus" data-add="evenements">+ Ajouter un événement</button>
+  </div>
+</section>
+
+<style>
+.vic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.count{text-align:right;color:var(--blue)}
+.count small{font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+#nb{display:block;white-space:nowrap;font-family:"Playfair Display",Georgia,serif;font-size:clamp(80px,14vw,160px);line-height:.9}
+#deals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,48px);margin-top:48px}
+.deal{position:relative;cursor:pointer}
+.deal .ph{aspect-ratio:16/9;transition:box-shadow .25s}
+.deal:hover .ph{box-shadow:0 0 0 2px var(--blue)}
+.deal b{display:block;margin-top:12px;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:22px;color:var(--blue)}
+.deal span{color:var(--muted);font-size:15px}
+@media(max-width:600px){#deals{grid-template-columns:1fr}.vic{grid-template-columns:1fr}.count{text-align:left}}
+</style>
+<section class="band" id="victoires">
+  <div class="wrap">
+    <div class="vic">
+      <h2>Nos<br>victoires</h2>
+      <p class="count"><small>Les deals du mois</small><span id="nb" data-k="nbDeals"></span></p>
+    </div>
+    <div id="deals"></div><button class="plus" data-add="deals">+ Ajouter un deal</button>
+  </div>
+</section>
+
+<style>
+#agenda{background:light-dark(#e6e0d5,#0d1530)}
+.une{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);margin-top:36px;aspect-ratio:607/325;min-height:340px}
+.une .ph{height:100%}
+.card{background:var(--deep);color:var(--on);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:6px}
+.card .kicker{color:var(--on);opacity:.85;margin-bottom:auto}
+.big{font-family:"Playfair Display",Georgia,serif;font-size:clamp(64px,10vw,132px);line-height:.95;margin-top:28px}
+.card .when{font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.card h3{color:var(--on);font-size:clamp(24px,3.4vw,40px);text-transform:uppercase;margin:6px 0}
+.card p{margin:0;opacity:.9}
+.card>.add,.card>#cd:empty{margin-top:0}.card>:last-child{margin-bottom:auto}
+#cd{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap}
+#cd div{font-family:"Playfair Display",Georgia,serif;font-size:30px;line-height:1}
+#cd small{display:block;font-family:Inter,sans-serif;font-size:13px;opacity:.8;margin-top:4px}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.add a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:40px;color:inherit;text-decoration:none;font-size:14px}
+.add a:hover{background:var(--on);color:var(--deep)}
+.sous{margin:48px 0 0;padding-bottom:12px;border-bottom:1px solid var(--blue);font-size:14px;color:var(--blue)}
+#autres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+#autres>div{padding:28px clamp(0px,3vw,36px) 8px 0;border-right:1px solid var(--blue);margin-top:20px}
+#autres>div:last-child{border-right:0}
+#autres>div+div{padding-left:clamp(16px,3vw,36px)}
+#autres .big{color:var(--blue);margin-top:0}
+#autres .when{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+#autres h3{font-size:24px;margin-top:8px;text-transform:uppercase}
+#autres .add a{color:var(--blue)}
+#autres .add a:hover{background:var(--blue);color:var(--bg)}
+@media(max-width:720px){.une{min-height:320px}.card{padding:20px}.card .big{font-size:56px}.card h3{font-size:20px}#autres>div,#autres>div+div{border-right:0;padding-left:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="band" id="agenda">
+  <div class="wrap">
+    <h2>À noter dans<br>nos agendas</h2>
+    <div class="une">
+      <div class="ph zoom" data-img="images.invitation" data-l="Invitation"></div>
+      <div class="card" id="une"></div>
+    </div>
+    <p class="sous">Aussi en <span data-k="moisSuivant"></span></p>
+    <div id="autres"></div><button class="plus" data-add="autres">+ Ajouter une date</button>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+dialog{border:0;padding:0;max-width:min(920px,92vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0b1230d0}
+dialog .in{padding:clamp(20px,3vw,32px)}
+dialog .ph{aspect-ratio:16/9}
+dialog h3{font-size:28px;margin:18px 0 8px}
+dialog p{margin:0}
+#close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--blue);font-size:22px;z-index:2}
+</style>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <a class="logo" href="#couverture"><b>CAMBON</b><small>PARTNERS</small></a>
+  </div>
+</footer>
+
+<dialog id="dlg"><button id="close" aria-label="Fermer">×</button><div class="in" id="dlg-in"></div></dialog>
+
+<style>
+.zoom{cursor:zoom-in}
+.plus,.del,.edit-only{display:none}
+.plus{margin-top:16px;border:1px dashed var(--blue);background:none;color:var(--blue);padding:10px 16px;min-height:44px;border-radius:40px;font-size:14px}
+.anniv .plus{border-color:var(--on);color:var(--on)}
+.del{position:absolute;top:6px;right:6px;z-index:3;width:32px;height:32px;border-radius:50%;border:0;background:var(--deep);color:var(--on);font-size:18px;place-items:center;line-height:1}
+.anniv li{position:relative}.anniv .del{position:static;flex:none;background:var(--on);color:var(--deep);width:28px;height:28px}
+body.edit .plus{display:inline-block}body.edit .del{display:grid}body.edit .edit-only{display:block}
+body.edit [data-k]{outline:1px dashed currentColor;outline-offset:3px;cursor:text;min-width:2ch}body.edit span[data-k]{display:inline-block}
+body.edit [data-k]:focus{outline-style:solid}
+body.edit [data-img]{cursor:copy;box-shadow:inset 0 0 0 2px var(--blue)}
+body.edit [data-img]::after{content:"Cliquer pour importer une photo";position:absolute;bottom:8px;left:8px;background:var(--blue);color:var(--bg);font:500 13px Inter,sans-serif;font-style:normal;padding:4px 8px}
+.dt{margin-top:12px;font:16px Inter,sans-serif;padding:8px;min-height:44px;border:1px solid currentColor;background:transparent;color:inherit}
+#tool{position:fixed;right:16px;bottom:16px;z-index:30;display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px)}
+#tool button{border:0;background:var(--deep);color:var(--on);padding:12px 18px;min-height:44px;border-radius:40px;font-size:15px;box-shadow:0 6px 20px #0b123040}
+#tool #reset{background:var(--bg);color:var(--blue);border:1px solid var(--blue)}
+#etat{background:var(--bg);color:var(--blue);padding:8px 12px;border-radius:40px;font-size:14px;border:1px solid var(--line)}
+#aide{background:var(--deep);color:var(--on);padding:10px max(5vw,16px);font-size:14px}
+</style>
+
+<script>
+{
+/* Modèle par défaut (repris du PDF). Le contenu réel est enregistré via le mode édition. */
+const DEF = {
+  mois: "[mois]", moisSuivant: "[mois]",
+  images: { cover:null, moment1:null, moment2:null, moment3:null, moment4:null, fort:null, invitation:null },
+  vie: { titre: "XXX", texte: "xxx\nxxx\nxxx\nxxx" },
+  anniversaires: ["Nom du collaborateur - x ans","Nom du collaborateur - x ans","Nom du collaborateur - x ans"],
+  arrivees: [0,1,2].map(() => ({ nom:"Nom du collaborateur", poste:"Poste", img:null })),
+  tempsFort: { titre:"XX [nom de l'event phare]", texte:"XXX" },
+  evenements: ["Prise de parole","Conférence","Salon","Interne [pour les experts sessions notamment]","Autre event"].map(t => ({ type:t, qui:"XX [NOM DU COLLABORATEUR]", quoi:"XX [NOM DE L'EVENT]", img:null })),
+  deals: [0,1,2,3].map(() => ({ img:null })),
+  nbDeals: "[chiffre]",
+  aLaUne: { nom:"XX [ NOM DE L'EVENT]", debut:null },
+  autres: [0,1].map(() => ({ nom:"XX [ NOM DE L'EVENT]", debut:null }))
+};
+const NEW = {
+  anniversaires: () => "Nom du collaborateur - x ans",
+  arrivees: () => ({ nom:"Nom du collaborateur", poste:"Poste", img:null }),
+  evenements: () => ({ type:"Autre event", qui:"XX [NOM DU COLLABORATEUR]", quoi:"XX [NOM DE L'EVENT]", img:null }),
+  deals: () => ({ img:null }),
+  autres: () => ({ nom:"XX [ NOM DE L'EVENT]", debut:null })
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+let C = clone(DEF);
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get = p => p.split(".").reduce((o,k) => o == null ? o : o[k], C);
+const put = (p,v) => { const ks = p.split("."), last = ks.pop(); const o = ks.reduce((o,k) => o[k], C); o[last] = v; };
+const safeImg = u => typeof u === "string" && (u.startsWith("/_blob/") || u.startsWith("https://") || u.startsWith("data:image/")) ? u : null;
+const ph = (img, label) => safeImg(img) ? `<img src="${esc(safeImg(img))}" alt="${esc(label)}">` : esc(label);
+const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const pad = n => String(n).padStart(2,"0");
+const parse = s => { const [d,t="00:00"] = s.split("T"); const [y,m,j] = d.split("-").map(Number); const [h,mi] = t.split(":").map(Number); return new Date(y,m-1,j,h,mi); };
+const heure = d => d.getHours()+"h"+(d.getMinutes()?pad(d.getMinutes()):"");
+const stamp = d => d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00";
+const iso = x => x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate())+"T"+pad(x.getHours())+":"+pad(x.getMinutes())+":00";
+const filtre = t => String(t||"").replace(/\s*\[.*?\]\s*/g," ").trim() || "Autre";
+const T = (k, tag="span") => `<${tag} data-k="${k}">${esc(get(k))}</${tag}>`;
+const DEL = (list,i) => `<button class="del" data-del="${list}.${i}" aria-label="Supprimer">×</button>`;
+let edit = false, total = null, counted = false;
+
+const liens = e => {
+  if (!e.debut) return "";
+  const d = parse(e.debut), f = new Date(d.getTime()+2*3600e3);
+  const o = `https://outlook.office.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(e.nom)}&startdt=${iso(d)}&enddt=${iso(f)}`;
+  const g = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.nom)}&dates=${stamp(d)}/${stamp(f)}&ctz=Europe/Paris`;
+  return `<div class="add"><a href="${o}" target="_blank" rel="noopener">Ajouter à Outlook</a><a href="${g}" target="_blank" rel="noopener">Google Agenda</a></div>`;
+};
+const quand = e => e.debut ? (d => ({j:d.getDate(), w:MOIS[d.getMonth()]+" · "+heure(d)}))(parse(e.debut)) : {j:"XX", w:"Mois · heure"};
+const dateInput = k => `<input type="datetime-local" class="dt edit-only" data-date="${k}" value="${esc(get(k)||"")}" aria-label="Date et heure">`;
+
+function render(){
+  /* textes fixes */
+  $$("[data-k]").forEach(el => { if (el !== document.activeElement) el.textContent = get(el.dataset.k) ?? ""; });
+  /* listes */
+  $("#moments").innerHTML = [1,2,3].map(i => `<div class="ph zoom" data-img="images.moment${i}" data-l="Image de moments d’équipe"></div>`).join("");
+  $("#anniv").innerHTML = C.anniversaires.map((a,i) => `<li>${T("anniversaires."+i)}${DEL("anniversaires",i)}</li>`).join("");
+  $("#arrivees").innerHTML = C.arrivees.map((p,i) => `<div class="who" data-p="${i}">${DEL("arrivees",i)}<div class="ph" data-img="arrivees.${i}.img" data-l="portrait du collaborateur"></div>${T(`arrivees.${i}.nom`,"b")}${T(`arrivees.${i}.poste`,"small")}</div>`).join("");
+  const types = [...new Set(C.evenements.map(e => filtre(e.type)))];
+  $("#filtres").innerHTML = `<b>Aussi ce mois-ci</b>` + ["Tous",...types].map((t,i) => `<button class="chip" aria-pressed="${i===0}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  $("#events").innerHTML = C.evenements.map((e,i) => `<div class="ev" style="position:relative" data-t="${esc(filtre(e.type))}">${DEL("evenements",i)}<div class="ph zoom" data-img="evenements.${i}.img" data-l="Photo"></div>${T(`evenements.${i}.type`,"small")}${T(`evenements.${i}.qui`,"b")}${T(`evenements.${i}.quoi`)}</div>`).join("");
+  $("#deals").innerHTML = C.deals.map((d,i) => `<div class="deal" data-d="${i}">${DEL("deals",i)}<div class="ph" data-img="deals.${i}.img" data-l="Visuel du deal"></div></div>`).join("");
+  const u = C.aLaUne, ud = quand(u);
+  $("#une").innerHTML = `<p class="kicker">À la une · save the date</p><div class="big">${esc(ud.j)}</div><p class="when">${esc(ud.w)}</p>${T("aLaUne.nom","h3")}${dateInput("aLaUne.debut")}<div id="cd"></div>${liens(u)}`;
+  $("#autres").innerHTML = C.autres.map((e,i) => { const d = quand(e); return `<div style="position:relative">${DEL("autres",i)}<div class="big">${esc(d.j)}</div><p class="when">${esc(d.w)}</p>${T(`autres.${i}.nom`,"h3")}${dateInput(`autres.${i}.debut`)}${liens(e)}</div>`; }).join("");
+  /* images */
+  $$("[data-img]").forEach(el => { el.innerHTML = ph(get(el.dataset.img), el.dataset.l); });
+  /* chiffre */
+  total = /^\s*\d+\s*$/.test(String(C.nbDeals)) ? Number(C.nbDeals) : C.nbDeals;
+  const nb = $("#nb");
+  nb.style.fontSize = typeof total === "number" ? "" : "clamp(40px,6vw,64px)";
+  if (nb !== document.activeElement) nb.textContent = total;
+  /* édition */
+  $$("[data-k]").forEach(el => { if (edit) el.setAttribute("contenteditable","plaintext-only"); else el.removeAttribute("contenteditable"); });
+  tick();
+}
+
+/* Compteur de deals */
+const countUp = () => {
+  const nb = $("#nb");
+  if (typeof total !== "number" || edit || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const t0 = performance.now();
+  const step = t => { const k = Math.min(1,(t-t0)/1200); nb.textContent = Math.round(total*(1-(1-k)**3)); if (k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+const io = new IntersectionObserver(es => { if (es[0].isIntersecting && !counted) { counted = true; countUp(); } }, {threshold:.5});
+io.observe($("#nb"));
+
+/* Compte à rebours */
+function tick(){
+  const cd = $("#cd"); if (!cd) return;
+  if (!C.aLaUne.debut) { cd.innerHTML = ""; return; }
+  const ms = parse(C.aLaUne.debut) - new Date();
+  if (ms <= 0) { cd.innerHTML = ""; return; }
+  const v = [[Math.floor(ms/864e5),"jours"],[Math.floor(ms/36e5)%24,"heures"],[Math.floor(ms/6e4)%60,"minutes"]];
+  cd.innerHTML = v.map(([n,l]) => `<div>${n}<small>${l}</small></div>`).join("");
+}
+setInterval(tick, 30000);
+
+/* Filtres */
+$("#filtres").addEventListener("click", ev => {
+  const b = ev.target.closest(".chip"); if (!b) return;
+  $$(".chip").forEach(c => c.setAttribute("aria-pressed", c===b));
+  $$(".ev").forEach(e => e.hidden = b.dataset.t!=="Tous" && e.dataset.t!==b.dataset.t);
+});
+
+/* Fenêtre détail */
+const dlg = $("#dlg"), inn = $("#dlg-in");
+const open = html => { inn.innerHTML = html; try { dlg.showModal(); } catch { dlg.setAttribute("open",""); } };
+$("#close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+/* Enregistrement */
+let db = null, assets = null, saving = Promise.resolve(), timer = null;
+const etat = (t, keep) => { const e = $("#etat"); e.hidden = !t; e.textContent = t || ""; clearTimeout(etat.t); if (t && !keep) etat.t = setTimeout(() => e.hidden = true, 2500); };
+const save = () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    if (!db) return;
+    etat("Enregistrement…", true);
+    const data = clone(C);
+    saving = saving.then(() => db.doc("insider/contenu").set(data)).then(() => etat("Enregistré"), () => etat("Échec de l'enregistrement, réessayez", true));
+  }, 500);
+};
+
+/* Interactions */
+document.addEventListener("click", e => {
+  const del = e.target.closest("[data-del]");
+  if (del && edit) { const [l,i] = del.dataset.del.split("."); C[l].splice(Number(i),1); render(); save(); return; }
+  const add = e.target.closest("[data-add]");
+  if (add && edit) { const l = add.dataset.add; C[l].push(NEW[l]()); render(); save(); return; }
+  if (edit) {
+    if (e.target.closest("[data-k]") || e.target.closest(".dt")) return;
+    const im = e.target.closest("[data-img]");
+    if (im) { pick(im.dataset.img); return; }
+    return;
+  }
+  const p = e.target.closest(".who"), d = e.target.closest(".deal"), z = e.target.closest(".zoom");
+  if (p) { const x = C.arrivees[p.dataset.p]; open(`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center"><div class="ph" style="aspect-ratio:1">${ph(x.img,"portrait du collaborateur")}</div><div><h3>${esc(x.nom)}</h3><p style="color:var(--blue)">${esc(x.poste)}</p></div></div>`); return; }
+  if (d) { const x = C.deals[d.dataset.d]; open(`<div class="ph">${ph(x.img,"Visuel du deal")}</div>`); return; }
+  if (z) { const im = z.closest("[data-img]") || z; open(`<div class="ph" style="aspect-ratio:auto;min-height:60vh">${ph(get(im.dataset.img), im.dataset.l)}</div>`); }
+});
+document.addEventListener("focusout", e => {
+  const el = e.target.closest?.("[data-k]"); if (!el || !edit) return;
+  const v = el.innerText.replace(/\n+$/,"");
+  if (v === String(get(el.dataset.k) ?? "")) return;
+  put(el.dataset.k, v);
+  if (el.dataset.k.endsWith(".type") || el.dataset.k === "nbDeals") render();
+  save();
+});
+document.addEventListener("keydown", e => {
+  const el = e.target.closest?.("[data-k]");
+  if (el && e.key === "Enter" && el.dataset.k !== "vie.texte") { e.preventDefault(); el.blur(); }
+});
+document.addEventListener("change", e => {
+  const el = e.target.closest?.("[data-date]"); if (!el) return;
+  put(el.dataset.date, el.value || null); render(); save();
+});
+
+let target = null;
+const pick = k => { target = k; $("#file").value = ""; $("#file").click(); };
+false && $("#file").addEventListener("change", async () => {
+  const f = $("#file").files[0]; if (!f || !target || !assets) return;
+  etat("Import de la photo…", true);
+  try { const r = await assets.upload(f); put(target, r.url || "/_blob/"+r.id); render(); save(); }
+  catch (err) { etat("Import impossible : " + (err?.message || "réessayez"), true); }
+});
+
+false && $("#toggle").addEventListener("click", () => {
+  edit = !edit;
+  document.body.classList.toggle("edit", edit);
+  $("#toggle").textContent = edit ? "Terminer" : "Modifier";
+  resetArm = false; $("#reset").textContent = "Repartir du modèle vide";
+  render();
+});
+let resetArm = false;
+false && $("#reset").addEventListener("click", () => {
+  if (!resetArm) { resetArm = true; $("#reset").textContent = "Cliquer encore pour tout effacer"; return; }
+  resetArm = false; $("#reset").textContent = "Repartir du modèle vide";
+  C = clone(DEF); render(); save();
+});
+
+/* Navigation */
+const links = $$("#nav a");
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#"+en.target.id));
+}), {rootMargin:"-40% 0px -55% 0px"});
+$$("section[id]").forEach(s => spy.observe(s));
+const bar = $("#bar");
+addEventListener("scroll", () => { const h = document.documentElement; bar.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"; }, {passive:true});
+
+render();
+
+
+}
+
+</script>
+</body>
+</html>
